@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Pulse | News & Insights</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom line clamping for the summary */
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Transition for expanding content */
+        .expandable-content {
+            transition: max-height 0.5s ease-in-out;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-blue-700 tracking-tighter">THE PULSE</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-700">World</a>
+                        <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-700">Politics</a>
+                        <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-700">Tech</a>
+                        <a href="#" class="px-3 py-2 text-sm font-medium text-gray-600 hover:text-blue-700">Science</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-blue-800 transition">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="bg-white py-12 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-4">Perspective on the Present.</h1>
+            <p class="text-xl text-gray-500 max-w-2xl mx-auto">In-depth reporting and daily news from our journalists around the globe.</p>
+        </div>
+    </header>
+
+    <!-- Article Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        <div id="article-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Articles will be generated here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm">© 2026 Pulse Media Group. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const articlesData = [
+            {
+                id: 1,
+                title: "The Silent Transformation of Global Energy",
+                category: "Environment",
+                image: "https://images.unsplash.com/photo-1466611653911-95282fc3656b?auto=format&fit=crop&q=80&w=800",
+                summary: "Recent data suggests that renewable energy adoption is accelerating faster than previous models predicted, leading to a major shift in global power dynamics.",
+                fullText: "While the media often focuses on the challenges of climate change, a silent revolution is occurring in the energy sector. In 2025, solar and wind capacity accounted for over 80% of new power additions globally. This shift is not just about environmentalism; it's about economics. The plummeting cost of battery storage has made renewables the cheapest option for the vast majority of the world's population."
+            },
+            {
+                id: 2,
+                title: "Neuroscience and the Future of Productivity",
+                category: "Science",
+                image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=800",
+                summary: "New research into brain wave patterns reveals how strategic rest periods can drastically increase creative output during work hours.",
+                fullText: "A team of researchers at the Global Institute of Brain Science has discovered that the 'flow state' is highly dependent on what happens *before* you sit down to work. Their study found that high-intensity focus sessions should be preceded by 15 minutes of low-stimulation environment—meaning no screens, no music, and no social interaction. This 'brain-cooling' period allows neural pathways to reset."
+            },
+            {
+                id: 3,
+                title: "The Lost Art of Deep Reading",
+                category: "Culture",
+                image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=800",
+                summary: "As our attention spans shrink in the age of scrolling, cultural critics argue that we are losing our ability to engage with complex long-form narratives.",
+                fullText: "Deep reading is more than just processing information; it's a cognitive exercise that builds empathy and critical thinking. When we skim articles on social media, we only activate the decoding part of our brain. Engaging with a 400-page novel, however, requires the brain to build complex mental models and hold conflicting ideas simultaneously. Educators are now calling for a 'Slow Reading' movement."
+            },
+            {
+                id: 4,
+                title: "Urban Farming: A Solution to Food Deserts?",
+                category: "Sociology",
+                image: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800",
+                summary: "Vertical farms and community gardens are transforming abandoned urban spaces into productive hubs that feed local neighborhoods.",
+                fullText: "In cities like Detroit and Berlin, local residents are taking food security into their own hands. By converting empty lots and rooftop spaces into hydroponic systems, these urban farmers are able to provide fresh produce at a fraction of the cost of supermarket imports. Beyond the food, these gardens serve as community centers, fostering social cohesion in otherwise isolated urban areas."
+            },
+            {
+                id: 5,
+                title: "The Ethics of Autonomous Exploration",
+                category: "Technology",
+                image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
+                summary: "As AI-driven drones reach parts of the ocean and space where humans cannot go, questions arise about who owns the discoveries.",
+                fullText: "We are entering a new age of discovery where the 'explorers' don't breathe air. Autonomous underwater vehicles are currently mapping the deep trenches of the Pacific, uncovering species that have never seen light. The legal framework for these discoveries is murky. If an AI discovers a precious metal deposit on the ocean floor, does the mining right belong to the software developer, the hardware manufacturer, or the country of origin?"
+            },
+            {
+                id: 6,
+                title: "Mars: The Next Frontier for Human Settlement",
+                category: "Space",
+                image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&q=80&w=800",
+                summary: "Private space agencies are detailing their plans for the first self-sustaining colony on the Red Planet, targeting a 2035 launch window.",
+                fullText: "The logistics of Martian colonization are shifting from science fiction to engineering reality. Plans involve modular habitats built from Martian regolith and large-scale greenhouse systems. The biggest hurdle remains long-term exposure to cosmic radiation and the psychological effects of living in a confined environment millions of miles from Earth. International treaties are currently being drafted to manage territorial claims on extra-planetary bodies."
+            },
+            {
+                id: 7,
+                title: "The Rise of Mindful Digital Consumption",
+                category: "Wellness",
+                image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800",
+                summary: "A growing number of users are opting for 'dumb phones' and intentional browsing habits to reclaim their mental space.",
+                fullText: "Digital detoxing is becoming a mainstream lifestyle choice. People are increasingly aware of the dopamine loops designed into modern apps. By switching to devices with limited functionality or setting strict 'analog hours,' individuals report significant decreases in anxiety and improvements in sleep quality. The trend highlights a broader cultural shift toward valuing presence over constant connectivity."
+            },
+            {
+                id: 8,
+                title: "Cloud Gaming: The End of the Console Era?",
+                category: "Gaming",
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800",
+                summary: "Streaming technology is reaching a tipping point, allowing gamers to play triple-A titles on low-end hardware without lag.",
+                fullText: "The traditional model of buying a $500 console every few years is being challenged by high-speed fiber and 5G networks. Cloud services allow users to stream games directly to their TVs or phones, democratizing high-end gaming experiences. While purists argue about latency, the average consumer values the convenience and low entry cost of subscription-based gaming libraries."
+            },
+            {
+                id: 9,
+                title: "Resilience in Small-Scale Entrepreneurship",
+                category: "Business",
+                image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800",
+                summary: "Despite economic volatility, boutique businesses are thriving by focusing on niche communities and local supply chains.",
+                fullText: "The post-globalization era is seeing a resurgence of the local artisan. Small businesses that prioritize transparent sourcing and community engagement are outperforming larger competitors who struggle with fragile global supply lines. This 'hyper-local' economy is proving to be more resilient to international market shocks, offering a more sustainable path for future economic growth."
+            }
+        ];
+
+        function createArticleCard(article) {
+            return `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                    <img src="${article.image}" alt="${article.title}" class="w-full h-48 object-cover" onerror="this.src='https://via.placeholder.com/400x200?text=News+Image'">
+                    <div class="p-6 flex-grow">
+                        <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">${article.category}</span>
+                        <h2 class="text-xl font-bold mt-2 mb-3 leading-tight">${article.title}</h2>
+                        
+                        <div id="summary-${article.id}" class="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3">
+                            ${article.summary}
+                        </div>
+                        
+                        <div id="full-content-${article.id}" class="hidden text-gray-600 text-sm leading-relaxed mb-4 py-4 border-t border-gray-100">
+                            ${article.fullText}
+                        </div>
+
+                        <button 
+                            onclick="toggleArticle(${article.id})" 
+                            id="btn-${article.id}"
+                            class="text-blue-700 font-bold text-xs uppercase hover:text-blue-900 flex items-center transition"
+                        >
+                            Read More
+                            <svg id="icon-${article.id}" class="w-4 h-4 ml-1 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.toggleArticle = function(id) {
+            const summaryDiv = document.getElementById(`summary-${id}`);
+            const fullDiv = document.getElementById(`full-content-${id}`);
+            const btn = document.getElementById(`btn-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+
+            if (fullDiv.classList.contains('hidden')) {
+                // Expand
+                fullDiv.classList.remove('hidden');
+                summaryDiv.classList.remove('line-clamp-3');
+                btn.firstChild.textContent = 'Show Less';
+                icon.classList.add('rotate-180');
+            } else {
+                // Collapse
+                fullDiv.classList.add('hidden');
+                summaryDiv.classList.add('line-clamp-3');
+                btn.firstChild.textContent = 'Read More';
+                icon.classList.remove('rotate-180');
+                
+                // Return view to top of article card
+                btn.closest('div').parentElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        };
+
+        window.onload = function() {
+            const container = document.getElementById('article-container');
+            container.innerHTML = articlesData.map(article => createArticleCard(article)).join('');
+        };
+    </script>
+</body>
+</html>
